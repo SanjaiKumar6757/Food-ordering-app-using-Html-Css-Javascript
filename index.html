@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nambi Canteen</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Vintage/Indian feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header id="main-header">
+        <div class="logo">
+            <h1>Nambi Canteen</h1>
+            <span class="subtitle">Since 1985</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" id="cart-btn">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-menu-icon" id="mobile-menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav" id="mobile-nav">
+        <span class="close-btn" id="close-mobile-nav">&times;</span>
+        <ul>
+            <li><a href="#hero" class="mobile-link">Home</a></li>
+            <li><a href="#menu" class="mobile-link">Menu</a></li>
+            <li><a href="#about" class="mobile-link">Our Story</a></li>
+            <li><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Experience the Soul of South India</h2>
+            <p>Authentic flavors, traditional recipes, and pure love served on a banana leaf.</p>
+            <a href="#menu" class="cta-btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-header">
+            <h3>Our Specialties</h3>
+            <div class="divider"><img src="https://img.icons8.com/ios/50/4a2c2a/restaurant-menu.png" alt="divider-icon">
+            </div>
+            <p>Handcrafted daily with fresh ingredients</p>
+        </div>
+
+        <!-- Filter/Categories (Optional, kept simple for now) -->
+
+        <div class="menu-grid" id="menu-container">
+            <!-- Menu items will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <!-- Fallback/Placeholder for vintage restaurant interior -->
+                <div class="vintage-frame">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop"
+                        alt="Restaurant Interior">
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>A Legacy of Taste</h3>
+                <p>Started in a humble home in Madurai, <strong>Dakshin Suvai</strong> brings you the nostalgic flavors
+                    of a traditional Tamil Nadu mess. Our recipes have been passed down through three generations,
+                    ensuring that every Idly is fluffy and every Sambar has that authentic aroma.</p>
+                <p>We believe in "Atithi Devo Bhava" - treating every guest like god. Come, sit, and let us serve you a
+                    meal that feels like home.</p>
+                <img src="https://img.icons8.com/dotty/80/4a2c2a/signature.png" alt="Signature" class="signature">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Visit Us</h3>
+                <p><strong>Address:</strong><br>NN Pettai Street,<br>Dharapuram, Tiruppur<br>Tamil Nadu - 638656</p>
+                <p><strong>Phone:</strong><br>+91 9600461950</p>
+                <p><strong>Hours:</strong><br>Mon-Sun: 7:00 AM - 10:00 PM</p>
+            </div>
+            <div class="contact-form">
+                <h3>Send a Message</h3>
+                <form
+                    onsubmit="event.preventDefault(); alert('Thank you for your message! To order, please use the Menu section.');">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Message" rows="4" required></textarea>
+                    <button type="submit" class="cta-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Nambi Canteen. All Rights Reserved.</p>
+        <p class="tagline">Made with love & ghee.<br>Dharapuram's Pride</p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-cart">&times;</span>
+            <h3>Your Banana Leaf</h3>
+            <div id="cart-items">
+                <!-- Cart items injected here -->
+                <p class="empty-cart-msg">Your leaf is empty!</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-price">Total: ₹<span id="cart-total">0</span></div>
+                <button id="checkout-btn" class="cta-btn" onclick="checkout()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast">Item added to cart!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
